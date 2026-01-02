@@ -1,7 +1,7 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'dart:convert';
 
-import 'package:the_coman_flutter/core/data/network/models/user_model.dart';
+import 'package:the_coman_flutter/futerue/auth/data/models/user_model.dart';
 
 class StorageService {
   static const _storage = FlutterSecureStorage();

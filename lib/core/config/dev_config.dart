@@ -41,3 +41,20 @@ Map<String, dynamic> loginSchema = {
     },
   ],
 };
+
+Map<String, dynamic> sebhaSchema = {
+  "theme": {
+    "primary_gradient": ["#0F2027", "#203A43", "#2c5364"],
+    "glass_effect": "rgba(255, 255, 255, 0.1)",
+  },
+  "content": [
+    {
+      "type": "header_section",
+      "title": "سُبْحَة",
+      "subtitle": "اذكر الله يذكرك",
+    },
+    {"type": "digital_counter", "field_key": "sebha_count"},
+    {"type": "tasbeeh_button", "text": "اضغط للتسبيح", "action": "increment"},
+    {"type": "reset_action", "text": "تصفير العداد", "action": "reset"},
+  ],
+};
