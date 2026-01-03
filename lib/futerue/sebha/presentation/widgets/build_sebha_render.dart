@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:the_coman_flutter/core/binding/binding_builder.dart';
+import 'package:the_coman_flutter/futerue/sebha/controller/tsbeh_controller.dart';
 
 Widget buildSebhaSduiRenderer(
   Map<String, dynamic> data,
   BuildContext context,
-  // LoginController controller,
+  TasbehController tasbehController,
 ) {
+  //  final loginController = LoginController(
+  //   authServices: AuthServicesImpl(apiConsumer: DioConsumer(dio: Dio())),
+  // );
   switch (data['type']) {
     case "header_section":
       // 1. Header
@@ -45,23 +50,28 @@ Widget buildSebhaSduiRenderer(
             ),
           ],
         ),
-        child: const Center(
-          child: Text(
-            "0", // استبدل هذا بـ BindingBuilder لمراقبة العداد
-            style: TextStyle(
-              fontSize: 90,
-              color: Colors.cyanAccent,
-              fontWeight: FontWeight.w300,
-              fontFamily: 'monospace',
-            ),
-          ),
+        child: BindingBuilder(
+          binding: tasbehController.count,
+          builder: (BuildContext context, value) {
+            return Center(
+              child: Text(
+                value.toString(), // استبدل هذا بـ BindingBuilder لمراقبة العداد
+                style: TextStyle(
+                  fontSize: 90,
+                  color: Colors.cyanAccent,
+                  fontWeight: FontWeight.w300,
+                  fontFamily: 'monospace',
+                ),
+              ),
+            );
+          },
         ),
       );
     case "tasbeeh_button":
       // 3. Tasbeeh Button (مكان التحدي الثاني: اربط دالة الـ increment هنا)
       return GestureDetector(
         onTap: () {
-          // نادِ دالة التسبيح هنا
+          tasbehController.increment();
         },
         child: Container(
           width: 150,
@@ -84,14 +94,14 @@ Widget buildSebhaSduiRenderer(
       );
 
     case "reset_action":
-      return // 4. Reset Action (مكان التحدي الثالث: اربط دالة الـ reset هنا)
-      TextButton.icon(
+      // 4. Reset Action (مكان التحدي الثالث: اربط دالة الـ reset هنا)
+      return TextButton.icon(
         onPressed: () {
-          // نادِ دالة التصفير هنا
+          tasbehController.reset();
         },
         icon: const Icon(Icons.refresh, color: Colors.white70),
-        label: const Text(
-          "تصفير العداد",
+        label: Text(
+          data["text"],
           style: TextStyle(color: Colors.white70, fontSize: 18),
         ),
       );

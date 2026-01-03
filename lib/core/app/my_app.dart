@@ -1,7 +1,6 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:the_coman_flutter/futerue/auth/presentation/screens/login_screen.dart';
+import 'package:the_coman_flutter/futerue/sebha/presentation/screens/sebha_screen.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -16,7 +15,8 @@ class MyApp extends StatelessWidget {
 
     return MaterialApp(
       locale: const Locale('en'),
-      home: LoginScreen(),
+      // home: LoginScreen(),
+      home: const SebhaScreen(),
       // localizationsDelegates: const [
       //   S.delegate,
       //   GlobalMaterialLocalizations.delegate,
